@@ -1,0 +1,61 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light m-0 p-2 fixed-top">
+    <div class="container-fluid">
+        <!-- Marca o título -->
+        <a class="navbar-brand" href="#">Practica Final</a>
+
+        <!-- 🔹 Botón hamburguesa -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- 🔹 Contenido colapsable -->
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" [routerLink]="['/']">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" [routerLink]="['/login']">Login</a>
+                </li>
+
+                <!-- Dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        Marca
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown" style="text-align:center">
+                        @for(marca of marcas; track marca){
+                        <li>
+                            <a [routerLink]="['marcas', marca]">{{marca}}</a>
+                        </li>
+                        }
+                    </ul>
+                </li>
+                @if(token){
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        Usuario
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown" style="text-align:center">
+                        <li>
+                            <a [routerLink]="['/perfil']">Perfil usuario</a>
+                        </li>
+                        <li>
+                            <a [routerLink]="['/compras']">Compras usuario</a>
+                        </li>
+                        <li>
+                            <a [routerLink]="['/pedido']">Realizar pedido</a>
+                        </li>
+                    </ul>
+                </li>
+                }
+
+
+            </ul>
+            <button (click)="cerrarSesion()">Cerrar Sesion</button>
+        </div>
+    </div>
+</nav>
